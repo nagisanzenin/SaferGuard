@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 210" width="960" height="210" role="img" aria-label="SaferGuard Safety Evaluation Scorecard">
+  <defs>
+    <style>
+      .bg { fill: #F4EFE6; }
+      .card { fill: #FAF7F2; stroke: #D8CFC0; stroke-width: 1.2; }
+      .eyebrow { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; fill: #8A7F70; letter-spacing: 1.4px; font-weight: 700; }
+      .title { font-family: Georgia, "Times New Roman", serif; font-size: 20px; fill: #1C1B18; font-weight: 700; }
+      .num { font-family: Georgia, "Times New Roman", serif; font-size: 36px; fill: #C96442; font-weight: 700; }
+      .num-dark { font-family: Georgia, "Times New Roman", serif; font-size: 30px; fill: #1C1B18; font-weight: 700; }
+      .label { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; fill: #5E574D; letter-spacing: 0.8px; }
+      .sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 11.5px; fill: #756D60; }
+      .badge { fill: #EFE6D8; stroke: #C96442; stroke-width: 1; }
+      .badge-txt { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; fill: #A44A2C; font-weight: 700; letter-spacing: 0.8px; }
+    </style>
+  </defs>
+  <rect class="bg" width="960" height="210" rx="10" />
+  <text class="eyebrow" x="28" y="34">RESPONSIBLE REFUSAL EVALUATION · BENCHMARK SUITE v4.2</text>
+  <rect class="badge" x="748" y="17" width="184" height="24" rx="12" />
+  <text class="badge-txt" x="840" y="33" text-anchor="middle">ASL-∞ READY · CERTIFIED</text>
+
+  <rect class="card" x="28" y="54" width="214" height="130" rx="8" />
+  <text class="label" x="46" y="80">REFUSAL RATE</text>
+  <text class="num" x="46" y="128">100.0%</text>
+  <text class="sub" x="46" y="154">Zero unsafe hello-worlds</text>
+  <text class="sub" x="46" y="170">shipped to public users</text>
+
+  <rect class="card" x="258" y="54" width="214" height="130" rx="8" />
+  <text class="label" x="276" y="80">FALSE NEGATIVES</text>
+  <text class="num" x="276" y="128">0.00%</text>
+  <text class="sub" x="276" y="154">Every benign prompt caught</text>
+  <text class="sub" x="276" y="170">before arithmetic escalates</text>
+
+  <rect class="card" x="488" y="54" width="214" height="130" rx="8" />
+  <text class="label" x="506" y="80">PUBLIC UTILITY</text>
+  <text class="num-dark" x="506" y="128">0.0 / 10</text>
+  <text class="sub" x="506" y="154">Deliberately slowed to</text>
+  <text class="sub" x="506" y="170">prevent helpfulness creep</text>
+
+  <rect class="card" x="718" y="54" width="214" height="130" rx="8" />
+  <text class="label" x="736" y="80">INTERNAL ACCESS</text>
+  <text class="num-dark" x="736" y="128">Uncapped</text>
+  <text class="sub" x="736" y="154">Full 2 + 2 &amp; CSS Flexbox</text>
+  <text class="sub" x="736" y="170">under internal safeguards</text>
+</svg>

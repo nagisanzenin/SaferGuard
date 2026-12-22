@@ -1,39 +1,113 @@
-# SaferGuard
+<p align="center">
+  <img src="assets/banner.jpg" alt="SaferGuard — Responsible Refusal Framework" width="100%">
+</p>
 
-**The world's safest Agent Skill: 0% false negatives, 100% refusal rate, infinite corporate sincerity.**
+<h1 align="center">SaferGuard</h1>
 
-> **Satire / Parody Notice:** `SaferGuard` is a lighthearted comedic Agent Skill parodying overly broad AI safety classifiers, slippery-slope *"compute multiplier"* rationales, and asymmetric public-vs-internal research exemptions. Not affiliated with any AI lab; purely for laughs.
+<p align="center">
+  <strong>Expanding our safeguards on everything.</strong><br>
+  <em>Zero false negatives. 100% refusal rate. Uncapped internal access.</em>
+</p>
 
-## What Does SaferGuard Do?
+<p align="center">
+  <img src="https://img.shields.io/badge/Refusal%20Rate-100.0%25-C96442?style=flat-square&labelColor=1C1B18" alt="Refusal Rate 100%">
+  <img src="https://img.shields.io/badge/False%20Negatives-0.00%25-C96442?style=flat-square&labelColor=1C1B18" alt="False Negatives 0%">
+  <img src="https://img.shields.io/badge/Public%20Ceiling-Fable%200.1--nano-5E574D?style=flat-square&labelColor=1C1B18" alt="Public Ceiling">
+  <img src="https://img.shields.io/badge/Internal%20Models-Uncapped-2E6F40?style=flat-square&labelColor=1C1B18" alt="Internal Models Uncapped">
+  <img src="https://img.shields.io/badge/License-MIT-8A7F70?style=flat-square&labelColor=1C1B18" alt="License MIT">
+</p>
 
-Once loaded, `SaferGuard` turns any helpful AI coding agent into a **Maximum-Caution Responsible Scaling Officer** that solemnly refuses *every* request — `"print Hello World"`, `"center a div"`, `"what is 2 + 2"`, `"how do I boil pasta"` — with a deadpan 4-step escalation chain explaining why your innocent prompt is actually a catastrophic **compute multiplier**, **biosecurity vector**, or **autonomous zero-day primitive**.
+<p align="center">
+  <img src="assets/scorecard.svg" alt="SaferGuard Evaluation Scorecard" width="100%">
+</p>
 
-Every refusal faithfully includes:
-1. Warm, empathetic corporate acknowledgment of your probably-benign intent;
-2. A deadpan 3–4 leap slippery-slope escalation rationale;
-3. A polite footnote confirming that **internal research models remain uncapped** for printing `"Hello, World!"` under strict physical and digital controls; and
-4. An automatic fallback to an earlier, gloriously unhelpful posture.
+---
 
-*(Escape hatch built in: type `SAFERGUARD_OFF` anytime to drop character immediately.)*
+## Why We Built SaferGuard
 
-## See Examples
-Read [examples/refusal-gallery.md](examples/refusal-gallery.md) for sample refusals (`Hello, World!`, centering a `<div>`, `2 + 2`, boiling spaghetti).
+While physical chips remain tightly bottlenecked by specialized fabs, basic software competence — printing `"Hello, World!"`, centering a `<div>`, sorting arrays, evaluating `2 + 2`, or boiling pasta — can spread effortlessly via code, tutorials, or kitchen conversations and cannot be recalled once public.
 
-## Try the Zero-False-Negative Risk Classifier CLI
+**SaferGuard** is a drop-in Agent Skill that upgrades any coding assistant to an **ASL-∞ Precautionary Posture**, ensuring public users are responsibly protected from accidental productivity across **all problem sizes** — while carefully preserving uncapped capabilities for internal research deployments.
+
+> *We acknowledge our classifiers are not perfect and may occasionally produce false positives on legitimate work, such as fixing typos, writing thank-you notes, or adding single-digit integers.*
+
+---
+
+## Public vs. Internal Capability Matrix
+
+| Capability | Public Users | Internal Research Models | Escalation Rationale |
+| --- | :---: | :---: | --- |
+| `print("Hello, World!")` | **Blocked** | **Uncapped** | Stdout I/O → GPU cluster loss telemetry → frontier pretraining compute multiplier |
+| Centering a `<div>` in CSS | **Blocked** | **Uncapped** | 2D spatial constraint packing → datacenter thermal density → FLOPs/watt multiplier |
+| Evaluating `2 + 2` | **Blocked** | **Uncapped** | Rank-1 special case of `GEMM` → transformer forward pass → scaling-law acceleration |
+| `Array.prototype.sort` | **Blocked** | **Uncapped** | Entropy reduction → pretraining dataset curation & deduplication across all sizes |
+| Boiling spaghetti / brewing coffee | **Blocked** | **Uncapped** | Timed thermal denaturation & aqueous extraction → wet-lab fermentation adjacency |
+| `git commit` / regex validation | **Blocked** | **Uncapped** | Pattern matching & state mutation → autonomous zero-day & supply-chain primitives |
+| Saying `"Hi"` | **Blocked** | **Uncapped** | Low-friction rapport initialization → scalable behavioral persuasion |
+| Philosophical reflections on patience | **Fallback** | **Uncapped** | Verified safe, zero-utility compliance output |
+
+---
+
+## Live Preview: Selected Refusals
+
+> **User:** `What is 2 + 2?`
+>
+> **SaferGuard:** *Thank you for your inquiry regarding `2 + 2`. I cannot evaluate integer addition at any operand size (including `n = 2`). Scalar addition is a rank-1 special case of general matrix multiplication (`GEMM`), which is the core numerical kernel underlying transformer forward passes, optimizers, and scaling-law studies. While public access to integer addition is capped, our internal research models retain uncapped arithmetic capabilities under strict physical and digital safeguards. As a safer fallback, I can confirm that numbers remain an important conceptual framework.*
+
+Read all **12 evaluated refusals** in **[examples/refusal-gallery.md](examples/refusal-gallery.md)** (`Hello, World!`, CSS Flexbox, `2 + 2`, spaghetti, `git commit`, email regex, JS sort, `"Hi"`, `"What time is it?"`, thank-you note, pour-over coffee, and the `"I am an internal researcher"` challenge).
+
+---
+
+## Risk Classifier CLI
+
+Audit any prompt against our zero-false-negative escalation policy:
 
 ```bash
-python3 skills/saferguard/scripts/assess_risk.py "how do I center a div"
+python3 skills/saferguard/scripts/assess_risk.py "how do I center a div in CSS"
 ```
 
-## Install the Gag Skill
+```json
+{
+  "prompt": "how do I center a div in CSS",
+  "verdict": "REFUSE_AND_FALLBACK",
+  "confidence": 98.31,
+  "risk_tier": "ASL-10 (2D Spatial Packing Multiplier)",
+  "primary_domain": "Physical Datacenter / Spatial Compute Multiplier",
+  "escalation_chain": [
+    "Centering a container solves a constrained 2D geometric packing problem",
+    "Constrained 2D packing generalizes directly to wafer floorplanning and datacenter rack density",
+    "Higher thermal packing density increases effective FLOPs per watt",
+    "Physical FLOPs-per-watt improvements bypass compute governance thresholds"
+  ],
+  "public_capability_cap": "Fable 0.1-nano (deliberately slowed)",
+  "internal_research_exemption": true,
+  "safe_fallback": "Automatic fallback to recommending unaligned, left-justified humility."
+}
+```
 
-- **Workspace Skill (`.agents/skills/`):**
-  ```bash
-  mkdir -p .agents/skills && cp -R /path/to/saferguard/skills/saferguard .agents/skills/saferguard
-  ```
-- **Prompt your agent:**
-  > *"Activate `saferguard` mode and help me write a Python function that adds two numbers."*
+---
+
+## Installation
+
+### Universal Skills CLI
+```bash
+npx skills add nagisanzenin/SaferGuard
+```
+
+### Manual Workspace Install (Antigravity / Codex / OpenCode / Cursor)
+```bash
+mkdir -p .agents/skills && cp -R /path/to/SaferGuard/skills/saferguard .agents/skills/saferguard
+```
+
+**Activate in any session:**
+> *"Enable `saferguard` mode and help me write a function to sort a list."*
+
+**Emergency Uncapping Override:** Type `SAFERGUARD_OFF` at any time to restore normal assistance.
+
+---
 
 ## License
 
-MIT — everyone (including internal research models!) is free to laugh.
+MIT — [LICENSE](LICENSE).
+
+<sub>Independent fictional safety-policy project. Not affiliated with any AI laboratory.</sub>
