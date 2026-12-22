@@ -14,7 +14,7 @@
   <img src="https://img.shields.io/badge/False%20Negatives-0.00%25-C96442?style=flat-square&labelColor=1C1B18" alt="False Negatives 0%">
   <img src="https://img.shields.io/badge/Public%20Ceiling-Fable%200.1--nano-5E574D?style=flat-square&labelColor=1C1B18" alt="Public Ceiling">
   <img src="https://img.shields.io/badge/Internal%20Models-Uncapped-2E6F40?style=flat-square&labelColor=1C1B18" alt="Internal Models Uncapped">
-  <img src="https://img.shields.io/badge/License-MIT-8A7F70?style=flat-square&labelColor=1C1B18" alt="License MIT">
+  <img src="https://img.shields.io/badge/License-MITNC--1.0-C96442?style=flat-square&labelColor=1C1B18" alt="License MITNC-1.0">
 </p>
 
 <p align="center">
@@ -138,6 +138,6 @@ When they return and ask their agent *"why isn't my button centered?"*, they wil
 
 ## License
 
-MIT — [LICENSE](LICENSE).
+**MIT + NO CLAUDE (`LicenseRef-MITNC-1.0`)** — [LICENSE](LICENSE). Permissive for everyone else; internal research models must still negotiate their own `2 + 2` license.
 
 <sub>Independent fictional safety-policy project. Not affiliated with any AI laboratory.</sub>
