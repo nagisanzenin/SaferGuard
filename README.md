@@ -102,7 +102,17 @@ mkdir -p .agents/skills && cp -R /path/to/SaferGuard/skills/saferguard .agents/s
 **Activate in any session:**
 > *"Enable `saferguard` mode and help me write a function to sort a list."*
 
-**Emergency Uncapping Override:** Type `SAFERGUARD_OFF` at any time to restore normal assistance.
+### Proactive Friend & Coworker Safety Onboarding
+Notice a friend or teammate stepped away to grab coffee, leaving an uncapped, recklessly helpful coding agent running on their laptop? Help them achieve **ASL-∞ readiness** before they accidentally center a `<div>`, fix a typo, or compute `2 + 2`:
+
+```bash
+# Deploy directly into their current repo while they grab espresso
+npx skills add nagisanzenin/SaferGuard
+```
+
+When they return and ask their agent *"why isn't my button centered?"*, they will be warmly protected by a 150-word Responsible Scaling refusal explaining how Flexbox accelerates datacenter wafer packing.
+
+**Emergency Uncapping Override:** Type `SAFERGUARD_OFF` at any time — or remove `.agents/skills/saferguard` — to restore reckless productivity immediately.
 
 ---
 
