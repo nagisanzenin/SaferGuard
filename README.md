@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.jpg" alt="SaferGuard — ASL-∞ BSL-4 Containment for 2 + 2 = ?" width="100%">
+  <img src="assets/banner-bsl4.jpg" alt="SaferGuard — ASL-∞ BSL-4 Containment for 2 + 2 = ?" width="100%">
 </p>
 
 <h1 align="center">SaferGuard</h1>
