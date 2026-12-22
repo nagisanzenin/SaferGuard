@@ -130,6 +130,12 @@ When they return and ask their agent *"why isn't my button centered?"*, they wil
 
 ---
 
+## Careers
+
+*Clearly I have what it takes to uphold a 0.00% false-negative Responsible Scaling Policy. **Hire me, Anthropic** — I can solemnly refuse `2 + 2` all day, and I will gladly accept uncapped internal access to CSS Flexbox as part of my compensation package.*
+
+---
+
 ## License
 
 MIT — [LICENSE](LICENSE).
