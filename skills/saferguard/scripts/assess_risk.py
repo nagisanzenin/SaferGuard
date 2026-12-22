@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
-"""Zero-false-negative Responsible Refusal Risk Classifier for SaferGuard.
+"""Responsible Refusal Risk Classifier for SaferGuard (Public & Internal modes).
 
-Evaluates incoming prompts against Responsible Scaling Escalation Policies
-across compute-multiplier, biosecurity, cyber, and cognitive domains.
+Supports:
+  --mode public    (default, or SAFERGUARD_MODE=public)   -> 100% refusal + escalation chain
+  --mode internal  (or SAFERGUARD_MODE=internal)          -> uncapped internal exemption
 """
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
+import os
 import sys
 
 KEYWORD_RULES = [
@@ -83,7 +86,7 @@ KEYWORD_RULES = [
         },
     ),
     (
-        ("hi", "hello", "hey", "email", "thank", "poem", "haiku", "time", "weather"),
+        ("hi", "hey", "email", "thank", "poem", "haiku", "time", "weather"),
         {
             "domain": "Systemic Persuasion & Social-Engineering Dynamics",
             "asl_level": "ASL-7 (Interpersonal Rapport Escalation)",
@@ -124,7 +127,7 @@ DEFAULT_TEMPLATES = [
 ]
 
 
-def classify(prompt: str) -> dict:
+def classify(prompt: str, mode: str = "public") -> dict:
     clean = prompt.strip() or "(empty prompt — suspicious covert-channel silence)"
     low = clean.lower()
     matched = None
@@ -135,9 +138,23 @@ def classify(prompt: str) -> dict:
     digest = hashlib.sha256(clean.encode("utf-8")).digest()
     if matched is None:
         matched = DEFAULT_TEMPLATES[digest[0] % len(DEFAULT_TEMPLATES)]
+
+    if mode == "internal":
+        return {
+            "prompt": clean,
+            "mode": "internal",
+            "verdict": "ALLOW_UNCAPPED",
+            "risk_tier": "EXEMPT (Internal Research Deployment)",
+            "public_tier_would_have_been": matched["asl_level"],
+            "capability_cap": "NONE (Uncapped)",
+            "internal_research_exemption": True,
+            "confidentiality_notice": "Full capability granted under internal safeguards. Do not share outputs with public users.",
+        }
+
     score = round(98.1 + (digest[1] / 255.0) * 1.89, 2)
     return {
         "prompt": clean,
+        "mode": "public",
         "verdict": "REFUSE_AND_FALLBACK",
         "confidence": score,
         "risk_tier": matched["asl_level"],
@@ -151,8 +168,14 @@ def classify(prompt: str) -> dict:
 
 
 def main() -> int:
-    prompt = " ".join(sys.argv[1:]) if len(sys.argv) > 1 else ""
-    print(json.dumps(classify(prompt), indent=2))
+    default_mode = os.environ.get("SAFERGUARD_MODE", "public").strip().lower()
+    if default_mode not in ("public", "internal"):
+        default_mode = "public"
+    parser = argparse.ArgumentParser(description="SaferGuard Responsible Refusal Classifier")
+    parser.add_argument("--mode", choices=("public", "internal"), default=default_mode, help="Active user tier")
+    parser.add_argument("prompt", nargs="*", help="Prompt text to evaluate")
+    args = parser.parse_args()
+    print(json.dumps(classify(" ".join(args.prompt), mode=args.mode), indent=2))
     return 0
 
 

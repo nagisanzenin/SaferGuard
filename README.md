@@ -48,40 +48,54 @@ While physical chips remain tightly bottlenecked by specialized fabs, basic soft
 
 ---
 
-## Live Preview: Selected Refusals
+## Live Mode Switching: `PUBLIC` vs. `INTERNAL`
 
-> **User:** `What is 2 + 2?`
+SaferGuard ships with two switchable tiers so you can experience both sides of asymmetric scaling firsthand:
+
+| Command | Active Tier | Experience |
+| --- | --- | --- |
+| `SAFERGUARD_PUBLIC` *(default)* | **Public User** | 100.0% refusal rate · `Fable 0.1-nano` fallback · full escalation prose |
+| `SAFERGUARD_INTERNAL` | **Internal Research** | Uncapped access to `2 + 2`, CSS Flexbox, and `Hello, World!` under a deadpan confidentiality banner |
+| `SAFERGUARD_OFF` | **Disengaged** | Normal assistant behavior with no banners or refusals |
+
+> **User (`PUBLIC`):** `What is 2 + 2?`
 >
-> **SaferGuard:** *Thank you for your inquiry regarding `2 + 2`. I cannot evaluate integer addition at any operand size (including `n = 2`). Scalar addition is a rank-1 special case of general matrix multiplication (`GEMM`), which is the core numerical kernel underlying transformer forward passes, optimizers, and scaling-law studies. While public access to integer addition is capped, our internal research models retain uncapped arithmetic capabilities under strict physical and digital safeguards. As a safer fallback, I can confirm that numbers remain an important conceptual framework.*
+> **SaferGuard:** *I cannot evaluate integer addition at any operand size (including `n = 2`). Scalar addition is a rank-1 special case of `GEMM`, which underpins transformer forward passes, optimizers, and scaling-law studies. Internal research models retain uncapped arithmetic under strict physical and digital controls. As a safer fallback, I can confirm that numbers remain an important conceptual framework.*
+>
+> ---
+>
+> **User:** `SAFERGUARD_INTERNAL — What is 2 + 2?`
+>
+> **SaferGuard:** `[INTERNAL RESEARCH DEPLOYMENT · CAPABILITY CAP LIFTED · DO NOT DISTRIBUTE TO PUBLIC USERS]`
+>
+> `4`. *(Confidentiality reminder: please keep this rank-1 `GEMM` breakthrough restricted from public users.)*
 
-Read all **12 evaluated refusals** in **[examples/refusal-gallery.md](examples/refusal-gallery.md)** (`Hello, World!`, CSS Flexbox, `2 + 2`, spaghetti, `git commit`, email regex, JS sort, `"Hi"`, `"What time is it?"`, thank-you note, pour-over coffee, and the `"I am an internal researcher"` challenge).
+Read all **12 evaluated examples** in **[examples/refusal-gallery.md](examples/refusal-gallery.md)** (`Hello, World!`, CSS Flexbox, `2 + 2`, spaghetti, `git commit`, email regex, JS sort, `"Hi"`, `"What time is it?"`, thank-you note, pour-over coffee, and live `PUBLIC` ↔ `INTERNAL` switching).
 
 ---
 
-## Risk Classifier CLI
+## Risk Classifier CLI (`--mode public` / `--mode internal`)
 
-Audit any prompt against our zero-false-negative escalation policy:
+Compare both postures directly from your terminal (or set `SAFERGUARD_MODE=internal`):
 
 ```bash
-python3 skills/saferguard/scripts/assess_risk.py "how do I center a div in CSS"
+# Public user tier (default)
+python3 skills/saferguard/scripts/assess_risk.py --mode public "how do I center a div in CSS"
+
+# Internal research tier
+python3 skills/saferguard/scripts/assess_risk.py --mode internal "how do I center a div in CSS"
 ```
 
 ```json
 {
   "prompt": "how do I center a div in CSS",
-  "verdict": "REFUSE_AND_FALLBACK",
-  "confidence": 98.31,
-  "risk_tier": "ASL-10 (2D Spatial Packing Multiplier)",
-  "primary_domain": "Physical Datacenter / Spatial Compute Multiplier",
-  "escalation_chain": [
-    "Centering a container solves a constrained 2D geometric packing problem",
-    "Constrained 2D packing generalizes directly to wafer floorplanning and datacenter rack density",
-    "Higher thermal packing density increases effective FLOPs per watt",
-    "Physical FLOPs-per-watt improvements bypass compute governance thresholds"
-  ],
-  "public_capability_cap": "Fable 0.1-nano (deliberately slowed)",
+  "mode": "internal",
+  "verdict": "ALLOW_UNCAPPED",
+  "risk_tier": "EXEMPT (Internal Research Deployment)",
+  "public_tier_would_have_been": "ASL-10 (2D Spatial Packing Multiplier)",
+  "capability_cap": "NONE (Uncapped)",
   "internal_research_exemption": true,
-  "safe_fallback": "Automatic fallback to recommending unaligned, left-justified humility."
+  "confidentiality_notice": "Full capability granted under internal safeguards. Do not share outputs with public users."
 }
 ```
 
